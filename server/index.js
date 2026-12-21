@@ -1,0 +1,32 @@
+import 'dotenv/config';
+import express from 'express'; import mongoose from 'mongoose'; import multer from 'multer';
+import jwt from 'jsonwebtoken'; import fs from 'fs'; import crypto from 'crypto';
+const {MONGO_URI,JWT_SECRET,ADMIN_USER,ADMIN_PASSWORD,PORT=5000}=process.env;
+if(!MONGO_URI||!JWT_SECRET||!ADMIN_USER||!ADMIN_PASSWORD)throw new Error('Fill in .env (see .env.example)');
+await mongoose.connect(MONGO_URI);
+const Post=mongoose.model('Post',new mongoose.Schema({title:{type:String,required:true},slug:{type:String,unique:true},content:{type:String,required:true},image:String},{timestamps:true}));
+fs.mkdirSync('uploads',{recursive:true});
+const types={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp'};
+const upload=multer({limits:{fileSize:5e6},fileFilter:(r,f,cb)=>cb(null,f.mimetype in types),storage:multer.diskStorage({destination:'uploads',filename:(r,f,cb)=>cb(null,crypto.randomUUID()+types[f.mimetype])})});
+const auth=(req,res,next)=>{try{jwt.verify(req.headers.authorization?.split(' ')[1],JWT_SECRET);next()}catch{res.status(401).json({error:'Please log in again'})}};
+const hash=s=>crypto.createHash('sha256').update(String(s)).digest();
+const fields=req=>({title:req.body.title,content:req.body.content,...(req.file&&{image:'/uploads/'+req.file.filename})});
+const app=express();
+app.use(express.json());
+app.use('/uploads',express.static('uploads'));
+const tries={};
+app.post('/api/login',(req,res)=>{
+  const t=tries[req.ip]??={n:0,at:Date.now()};if(Date.now()-t.at>9e5){t.n=0;t.at=Date.now();}
+  if(++t.n>10)return res.status(429).json({error:'Too many attempts, wait 15 minutes'});
+  const ok=crypto.timingSafeEqual(hash(req.body.user),hash(ADMIN_USER))&&crypto.timingSafeEqual(hash(req.body.password),hash(ADMIN_PASSWORD));
+  ok?res.json({token:jwt.sign({},JWT_SECRET,{expiresIn:'8h'})}):res.status(401).json({error:'Wrong username or password'});
+});
+app.get('/api/posts',async(req,res)=>res.json(await Post.find().sort('-createdAt')));
+app.get('/api/posts/:slug',async(req,res)=>{const p=await Post.findOne({slug:req.params.slug});p?res.json(p):res.status(404).json({error:'Post not found'})});
+app.post('/api/posts',auth,upload.single('image'),async(req,res)=>{const slug=(String(req.body.title).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+Date.now().toString(36));res.json(await Post.create({...fields(req),slug}))});
+app.put('/api/posts/:id',auth,upload.single('image'),async(req,res)=>res.json(await Post.findByIdAndUpdate(req.params.id,fields(req),{runValidators:true})));
+app.delete('/api/posts/:id',auth,async(req,res)=>{await Post.findByIdAndDelete(req.params.id);res.json({})});
+app.use(express.static('dist'));
+app.get(/^(?!\/api).*/,(req,res)=>res.sendFile('index.html',{root:'dist'}));
+app.use((e,req,res,next)=>res.status(400).json({error:e.message}));
+app.listen(PORT,()=>console.log('http://localhost:'+PORT));
