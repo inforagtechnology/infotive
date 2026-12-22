@@ -89,6 +89,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const userEmail = document.getElementById("userEmail")?.value.trim() || "";
       const userMessage = document.getElementById("userMessage")?.value.trim() || "";
 
+      // Save lead to backend for Admin Dashboard (non-blocking)
+      if (userName && userEmail) {
+        fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: userName,
+            email: userEmail,
+            budget: selectedBudget,
+            message: userMessage,
+            source: window.location.pathname,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+
       // WhatsApp Number (Country code + Number without '+' sign)
       const phoneNumber = "916261406423";
 

@@ -56,3 +56,4 @@ export default function useLegacy({title,css,js}){
     return()=>{alive=false;undo.forEach(f=>f());links.forEach(l=>l.remove());window.ScrollTrigger?.getAll().forEach(t=>t.kill());};
   },[]);
 }
+

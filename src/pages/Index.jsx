@@ -1,6 +1,7 @@
 import useLegacy from '../useLegacy.js';
 import {Link} from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
+import GlobalPresenceMap from '../components/GlobalPresenceMap.jsx';
 import {run} from '../useLegacy.js';
 const assets={"title":"Infotivesolutions.com","css":["/style.css","/responsive.css","/footer-page.css","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap","https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"],"js":[{"src":"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"},{"src":"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"},{"src":"/script.js"},{"src":"/navbar.js"}]};
 export default function Index(){
@@ -161,6 +162,8 @@ conversion lift — klickex case
 </div>
 {" "}
 </div>
+{" "}
+<GlobalPresenceMap />
 {" "}
 </div>
 {" "}

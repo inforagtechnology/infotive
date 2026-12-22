@@ -1,5 +1,6 @@
 import useLegacy from '../useLegacy.js';
 import Navbar from '../components/Navbar.jsx';
+import {LatestBlogsStrip} from '../Blog.jsx';
 import {run} from '../useLegacy.js';
 const assets={"title":"Blog | UI UX Agency Insights & Trends -Infotive Solutions","css":["/insights.css","/contact-page.css","/style.css","/footer-page.css","/navbar.css","https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12.96,200.800&display=swap"],"js":[{"src":"https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"},{"src":"/navbar.js"},{"src":"/insights.js"},{"src":"/script.js"}]};
 export default function Insights(){
@@ -36,6 +37,8 @@ Expert articles
 </h1>
 {" "}
 </div>
+{" "}
+<LatestBlogsStrip />
 {" "}
 <div className={"page6-btn"}>
 {" "}
