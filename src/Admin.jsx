@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, getToken, setToken as storeToken, useFetch } from './api.js';
+import { api, getToken, setToken as storeToken, supabase, useFetch } from './api.js';
 import { RichContent } from './Blog.jsx';
 import GlobalPresenceMap from './components/GlobalPresenceMap.jsx';
 import './blog.css';
@@ -244,6 +244,7 @@ export default function Admin() {
   };
 
   const logout = () => {
+    supabase?.auth.signOut();
     storeToken('');
     setAuthToken('');
     setAlert(null);
@@ -740,16 +741,16 @@ export default function Admin() {
 
               <div className="adm-card">
                 <div className="adm-card-head">
-                  <h2>Server Performance</h2>
+                  <h2>Supabase Status</h2>
                   <span>{server.nodeVersion || ''}</span>
                 </div>
                 <div className="adm-stat-rows">
                   <div className="adm-stat-row">
-                    <span>Backend Status</span>
+                    <span>Service Status</span>
                     <strong><i className="adm-pulse-dot" />{server.status === 'healthy' ? 'Online' : 'Degraded'}</strong>
                   </div>
                   <div className="adm-stat-row">
-                    <span>Database (MongoDB)</span>
+                    <span>Database (Postgres)</span>
                     <strong style={{ color: server.db === 'connected' ? '#4ade80' : '#fb7185', textTransform: 'capitalize' }}>{server.db || '—'}</strong>
                   </div>
                   <div className="adm-stat-row">

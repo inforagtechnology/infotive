@@ -26,7 +26,7 @@
   transition: color 0.2s ease;
 }
 
-.nav-links::after {
+.nav-links:not(.sub-menu)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -34,11 +34,11 @@
   width: 0;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff7a00, #ffb067);
+   background: linear-gradient(90deg, #ff7a00, #ffb067); 
   transition: width 0.22s ease;
 }
 
-.nav-links:hover::after {
+.nav-links:not(.sub-menu):hover::after {
   width: 100%;
 }
 

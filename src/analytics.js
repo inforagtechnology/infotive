@@ -20,21 +20,25 @@ function getOrSetId(storage, key) {
 }
 
 function sendJson(endpoint, payload) {
-  const body = JSON.stringify(payload);
-  try {
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: 'application/json' });
-      if (navigator.sendBeacon(endpoint, blob)) return;
-    }
-  } catch {
-    /* fallback to fetch */
+  if (!supabase) return;
+  if (endpoint.includes('pageview')) {
+    supabase.from('page_views').insert({
+      path: payload.path,
+      referrer: payload.referrer || 'Direct',
+      session_id: payload.sessionId || '',
+      visitor_id: payload.visitorId || '',
+    }).then(() => {});
+  } else {
+    supabase.from('web_vitals').insert({
+      path: payload.path,
+      lcp: payload.lcp,
+      fcp: payload.fcp,
+      cls: payload.cls,
+      ttfb: payload.ttfb,
+      dom_load: payload.domLoad,
+      load_time: payload.loadTime,
+    }).then(() => {});
   }
-  fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body,
-    keepalive: true,
-  }).catch(() => {});
 }
 
 export function trackPageView(pathname) {
@@ -106,3 +110,5 @@ export function initWebVitals() {
     if (document.visibilityState === 'hidden') flush();
   });
 }
+import { supabase } from './api.js';
+

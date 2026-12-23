@@ -89,19 +89,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const userEmail = document.getElementById("userEmail")?.value.trim() || "";
       const userMessage = document.getElementById("userMessage")?.value.trim() || "";
 
-      // Save lead to backend for Admin Dashboard (non-blocking)
-      if (userName && userEmail) {
-        fetch("/api/inquiries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: userName,
-            email: userEmail,
-            budget: selectedBudget,
-            message: userMessage,
-            source: window.location.pathname,
-          }),
-          keepalive: true,
+      // Save lead to Supabase (non-blocking)
+      if (userName && userEmail && window.submitInquiry) {
+        window.submitInquiry({
+          name: userName,
+          email: userEmail,
+          budget: selectedBudget,
+          message: userMessage,
+          source: window.location.pathname,
         }).catch(() => {});
       }
 
