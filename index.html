@@ -3,15 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Infotive Solutions | Web Development &amp; IT Solutions</title>
+    <title>Infotive Solutions | AI Automation, Web Development &amp; IT Solutions</title>
     <link rel="icon" type="image/jpeg" href="/images/favicon.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preload" as="image" href="/infotive/infotive logo-white.png" />
+    <link rel="preload" as="style" href="/style.css" />
+    <link rel="preload" as="style" href="/responsive.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
       rel="stylesheet"
     />
-    <style>html, body { margin: 0; padding: 0; }</style>
+    <!-- Load header & modern AI theme CSS immediately to eliminate FOUC -->
+    <link rel="stylesheet" href="/navbar.css" />
+    <link rel="stylesheet" href="/ai-modern.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+      }
+      /* Instant dark backdrop behind the header before route CSS finishes */
+      #navbar-container {
+        background-color: #080d10;
+        min-height: 76px;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

@@ -1,3 +1,4 @@
+
 import {lazy} from 'react';
 export default [
   ["/cases", lazy(()=>import('./pages/Cases.jsx'))],

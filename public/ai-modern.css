@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Infotive Solutions — Modern AI Automation UI Layer
+   Palette: Hero #080d10 + Infotive Logo Orange #ff7a00 + Soft Cyan #38bdf8
+   Scoped so /blog and /admin keep their own dedicated styles untouched.
+   ========================================================================== */
+
+/* 1. Instant, sleek modern Header */
+.navbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 20px 28px !important;
+}
+
+.navbar.navbar-white,
+.insights-navbar-mode .navbar {
+  border-bottom: 1px solid rgba(8, 13, 16, 0.09) !important;
+}
+
+.nav-section2 span p {
+  position: relative;
+}
+
+.nav-links {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7a00, #ffb067);
+  transition: width 0.22s ease;
+}
+
+.nav-links:hover::after {
+  width: 100%;
+}
+
+.nav-links:hover {
+  color: #ff9c42;
+}
+
+.navbar-white .nav-links:hover,
+.insights-navbar-mode .nav-links:hover {
+  color: #e85c17;
+}
+
+.get-in-touch-btn {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.get-in-touch-btn:hover {
+  box-shadow: 0 10px 28px rgba(255, 122, 0, 0.34);
+}
+
+/* 2. Modern AI Automation Hero Canvas */
+#main {
+  background-color: #080d10;
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(255, 122, 0, 0.16), transparent 34%),
+    radial-gradient(circle at 14% 22%, rgba(56, 189, 248, 0.09), transparent 36%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+}
+
+#hero {
+  padding-top: 72px !important;
+  padding-bottom: 40px !important;
+}
+
+/* AI Automation Pill Badge */
+.ai-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: rgba(255, 122, 0, 0.1);
+  border: 1px solid rgba(255, 122, 0, 0.32);
+  color: #ffb067;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.ai-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff7a00;
+  box-shadow: 0 0 12px #ff7a00;
+  animation: ai-pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes ai-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+#hero .multi-use-heading {
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+/* Fix CTA button contrast + subtle glass finish */
+.contact-btn .btn:nth-child(1) {
+  background: linear-gradient(135deg, #ff7a00, #eb5d12) !important;
+  box-shadow: 0 10px 30px rgba(255, 122, 0, 0.28);
+}
+
+.contact-btn .btn:nth-child(1)::after {
+  filter: brightness(0) invert(1);
+}
+
+.contact-btn .btn:nth-child(1):hover::after {
+  filter: brightness(0);
+}
+
+.contact-btn .btn:nth-child(2) {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Fix invisible dark arrow on dark "VIEW OUR CASES" button */
+.contact-btn .btn:nth-child(2)::after {
+  filter: brightness(0) invert(1);
+}
+
+.contact-btn .btn:nth-child(2):hover::after {
+  filter: brightness(0);
+}
+
+/* Modern framed hero video */
+.hero-video video {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 122, 0, 0.08);
+}
+
+/* Modern glass stat tiles */
+.studio-num {
+  gap: 12px;
+  justify-content: space-between !important;
+}
+
+.studio-card {
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  padding: 36px 20px !important;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.studio-card:hover {
+  border-color: rgba(255, 122, 0, 0.48) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+}
+
+.studio-card span:nth-child(1) {
+  background: linear-gradient(135deg, #ffffff 30%, #ff9c42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 36px !important;
+}
+
+/* 3. AI Automation Capabilities Strip */
+.ai-strip {
+  position: relative;
+  margin-top: 24px;
+  padding: 48px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.ai-strip-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.ai-strip-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #ff7a00;
+}
+
+.ai-strip-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 680px;
+}
+
+.ai-strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 122, 0, 0.42);
+  background: rgba(255, 122, 0, 0.11);
+  color: #ffab5e;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.ai-strip-link:hover {
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(255, 122, 0, 0.3);
+}
+
+.ai-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ai-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 122, 0, 0.08), transparent 55%),
+    rgba(14, 21, 27, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.ai-card:hover {
+  border-color: rgba(255, 122, 0, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.ai-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 122, 0, 0.14);
+  border: 1px solid rgba(255, 122, 0, 0.28);
+  color: #ff9c42;
+}
+
+.ai-card-icon.cyan {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #67d4ff;
+}
+
+.ai-card-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #aeb8c2;
+}
+
+.ai-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ai-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #9aa6b2;
+}
+
+.ai-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ff9c42;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.ai-card-foot:hover {
+  color: #ffffff;
+}
+
+/* 4. Subtle modernization across rest of Home Page */
+.p2-card {
+  border: 1px solid rgba(8, 13, 16, 0.08);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.p2-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(8, 13, 16, 0.14);
+}
+
+.page6 {
+  background-color: #080d10 !important;
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(255, 122, 0, 0.1), transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+
+#scrollToTopBtn {
+  background: linear-gradient(135deg, #ff7a00, #eb5d12) !important;
+  box-shadow: 0 10px 26px rgba(255, 122, 0, 0.38) !important;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .ai-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-strip-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-card {
+    width: 100% !important;
+  }
+}
