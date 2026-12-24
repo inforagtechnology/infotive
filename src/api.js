@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -68,8 +69,7 @@ async function savePost(url, options, editing) {
   if (!supabase) throw configurationError();
   const formData = options.body instanceof FormData ? options.body : new FormData();
   const title = String(formData.get('title') || '').trim();
-  const content = String(formData.get('content') || '').trim();
-  if (editing && !title && formData.get('status')) {
+  const content = String(formData.get('content') || '').trim(); if (editing && !title && formData.get('status')) {
     const result = await supabase
       .from('posts')
       .update({ status: String(formData.get('status')) })
@@ -79,6 +79,7 @@ async function savePost(url, options, editing) {
     throwSupabaseError(result.error);
     return normalizePost(result.data);
   }
+
   if (!title || !content) {
     const error = new Error('Title and content are required');
     error.status = 400;
@@ -147,8 +148,7 @@ export async function api(url, options = {}) {
 
   if (url === '/auth/me') {
     const { data, error } = await supabase.auth.getUser();
-    throwSupabaseError(error);
-    const email = data.user?.email || '';
+    throwSupabaseError(error); const email = data.user?.email || '';
     if (!email) {
       const err = new Error('Authentication required');
       err.status = 401;
@@ -167,6 +167,7 @@ export async function api(url, options = {}) {
       throw err;
     }
     return { user: email };
+
   }
 
   if (url.startsWith('/posts')) {
@@ -258,10 +259,5 @@ export function useFetch(url, { skip = false } = {}) {
     }).catch((error) => {
       if (alive) setState({ data: undefined, error: error.message, loading: false });
     });
-    return () => {
-      alive = false;
-    };
-  }, [url, skip, tick]);
-
-  return { ...state, reload };
+  })
 }

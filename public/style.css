@@ -27,7 +27,7 @@ a {
   z-index: 2;
   background-color: #080d10;
   border-radius: 0 0 5vw 5vw;
-  clip-path: polygon(
+  /* clip-path: polygon(
     0 0,
     100% 0,
     100% 100%,
@@ -72,7 +72,7 @@ a {
     calc(50% - 86px) calc(100% - 1.48px),
     calc(50% - 93px) calc(100% - 0.74px),
     0 100%
-  );
+  ); */
   padding: 20px 35px;
 }
 
@@ -554,7 +554,7 @@ a {
   background: #080d10;
   color: #fff;
   padding: 15vw 35px 10vw;
-  clip-path: polygon(
+  /* clip-path: polygon(
     0 0,
     calc(50% - 93px) 0.74px,
     calc(50% - 86px) 1.48px,
@@ -639,7 +639,7 @@ a {
     calc(50% - 86px) calc(100% - 1.48px),
     calc(50% - 93px) calc(100% - 0.74px),
     0 100%
-  );
+  ); */
   border-radius: 80px;
   z-index: 2;
 }
@@ -1211,13 +1211,13 @@ a {
 
 @keyframes revealImage {
   0% {
-    clip-path: inset(45% 45% 45% 45% round 12px);
+    /* clip-path: inset(45% 45% 45% 45% round 12px); */
     transform: scale(1.4);
     opacity: 0;
   }
 
   100% {
-    clip-path: inset(0% 0% 0% 0% round 12px);
+    /* clip-path: inset(0% 0% 0% 0% round 12px); */
     transform: scale(1);
     opacity: 1;
   }
